@@ -1,0 +1,18 @@
+services:
+  playwright:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    working_dir: /work
+    environment:
+      BASE_URL: ${BASE_URL:-https://practicesoftwaretesting.com}
+      USER_EMAIL: ${USER_EMAIL}
+      USER_PASSWORD: ${USER_PASSWORD}
+      CI: true
+    volumes:
+      - ./:/work
+      - node_modules:/work/node_modules
+    command: ["npx", "playwright", "test"]
+
+volumes:
+  node_modules:
